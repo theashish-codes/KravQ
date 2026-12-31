@@ -32,7 +32,7 @@ owner_id	INTEGER	Foreign key referencing users(id), NOT NULL
 name	VARCHAR(150)	Restaurant name, NOT NULL
 description	TEXT	Restaurant description
 address	TEXT	Restaurant address, NOT NULL
-LATITUDE    NUMERIC(9,6)
+latitude    NUMERIC(9,6)
 longitude     NUMERIC(9,6)
 phone	VARCHAR(20)	Restaurant contact number
 is_active	BOOLEAN	Restaurant availability, DEFAULT TRUE
@@ -107,11 +107,12 @@ subtotal	NUMERIC(10,2)	Quantity multiplied by unit_price, NOT NULL
 Primary Key: id
 
 Foreign Keys:
-UNIQUE(order_id,menu_item_id)
+
 order_id REFERENCES orders(id)
 menu_item_id REFERENCES menu_items(id)
 
 Important: unit_price and item_name are snapshots. They preserve the original purchase information even if the restaurant changes its menu later.
+UNIQUE(order_id,menu_item_id)
 
 Database Relationships
 One user can own multiple restaurants (if permitted by the application).
@@ -135,3 +136,21 @@ Database constraints should enforce valid roles, positive quantities and non-neg
 - orders(restaurant_id)
 - orders(rider_id)
 - menu_items(restaurant_id)
+
+
+////////////////////////////////////////////////////////////////////////////
+SELECT table_name FROM information_schema.tables
+WHERE table_schema = 'public';
+
+
+[{
+  "table_name": "users"
+}, {
+  "table_name": "restaurants"
+}, {
+  "table_name": "menu_items"
+}, {
+  "table_name": "orders"
+}, {
+  "table_name": "order_items"
+}]
